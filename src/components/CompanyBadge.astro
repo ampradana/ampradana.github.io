@@ -1,0 +1,85 @@
+---
+import type { ImageMetadata } from 'astro';
+import type { LogoFit } from '../data/site';
+
+interface Props {
+  name: string;
+  logo?: ImageMetadata;
+  logoFit?: LogoFit;
+  size?: 'sm' | 'md';
+}
+
+const { name, logo, logoFit = 'contain', size = 'md' } = Astro.props;
+
+const monogram = name
+  .replace(/[^A-Za-z ]/g, '')
+  .split(' ')
+  .filter(Boolean)
+  .slice(0, 2)
+  .map((w) => w[0])
+  .join('')
+  .toUpperCase();
+---
+
+{logo ? (
+  <span class:list={['badge-logo', size, logoFit]}>
+    <img src={logo.src} alt={`${name} logo`} width={logo.width} height={logo.height} loading="lazy" />
+  </span>
+) : (
+  <span class:list={['badge-mono', size]}>{monogram}</span>
+)}
+
+<style>
+  .badge-logo,
+  .badge-mono {
+    flex: 0 0 auto;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .badge-logo.md { width: 78px; height: 42px; padding: 5px 8px; }
+  .badge-logo.sm { width: 64px; height: 36px; padding: 4px 6px; border-radius: 9px; }
+
+  .badge-logo.contain,
+  .badge-logo.zoom {
+    background: #ffffff;
+    border: 1px solid var(--border);
+  }
+  .badge-logo.cover {
+    padding: 0;
+    border: 1px solid var(--border);
+  }
+  .badge-logo.plain {
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .badge-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+  .badge-logo.cover img {
+    object-fit: cover;
+  }
+  .badge-logo.zoom img {
+    transform: scale(1.48);
+  }
+
+  .badge-mono.md { width: 78px; height: 42px; font-size: 1rem; }
+  .badge-mono.sm { width: 64px; height: 36px; font-size: 0.88rem; border-radius: 9px; }
+  .badge-mono {
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-tint);
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    letter-spacing: -0.02em;
+  }
+</style>

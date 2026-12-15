@@ -68,19 +68,17 @@ All `cv:pdf`, `cover:pdf`, and `cover:new` commands execute cross-platform Node 
 5. **Preserve `public/CNAME` (`ampradana.my.id`)** and `astro.config.mjs` `site: 'https://ampradana.my.id'`.
 6. **Keep docs & `vault/` updated**: update `vault/Session Log.md` and `progres.md` after meaningful changes.
 
-## 5. Known Technical Gaps & Backlog (Snapshot 2026-12-13)
+## 5. Known Technical Gaps & Backlog (Snapshot 2026-12-15)
 
 ### Minor Hardcoded Spots (outside `src/data/site.ts`)
-- `src/components/About.astro`: stats (`v10–v18`, `7+`, `FMCG`) are hardcoded in the component instead of `site.ts`.
-- `src/pages/cv.astro` (line 40): title `ERP Odoo Developer & Implementor Supervisor` is hardcoded instead of reading `profile.role` (`ERP Odoo Developer & Implementor`).
+- `src/components/About.astro`: stats `v10–v20`, `7+`, `FMCG & Retail` are hardcoded in the component (`profile.experienceYears` is read from `site.ts`).
 - `src/layouts/Base.astro` (line 32): `<meta name="keywords">` is hardcoded.
-- `src/data/site.ts`: `profile.experienceYears` (`'5+'`) and `cvSummary` (`5+ years`) may need refreshing as career tenure grows (started Apr 2019).
 
 ### Open Roadmap Ideas (`vault/Roadmap.md`)
 - `/blog` powered by Astro content collections
 - Custom 1200×630 Open Graph preview image (currently reuses `public/andika.jpg`)
-- Real client logos instead of text monograms in `Clients.astro`
 - `@astrojs/sitemap` + `robots.txt`
+- Add **PT Sayap Mas Utama (WINGS Group)** to `clients` once a production rollout goes live.
 - Deliberately excluded: analytics/tracking scripts, backend contact forms, SSR/Next.js migration.
 
 ## 6. Verification Checklist Before Push

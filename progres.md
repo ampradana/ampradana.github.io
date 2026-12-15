@@ -75,6 +75,26 @@ Cek propagasi: `dig +short ampradana.my.id` harus mengembalikan ke-4 IP `185.199
 
 ---
 
+## 🆕 Update 2026-12-15 — Update Karir (WINGS Group), HKI Phase 1 & 2, 8+ Tahun, Skill Bird & Logo Perusahaan
+
+- **Status Git Lokal (BELUM di-commit/push)**: Semua perubahan di bawah berada di working tree lokal `main` (dev server lokal aktif di `http://localhost:4321/`).
+- **Experience (`src/data/site.ts`)**:
+  - Menambahkan **PT Sayap Mas Utama (WINGS Group)** (`Sr Odoo Implementation`, `Oct 2026 – Present`): implementasi **Odoo 20 Enterprise Edition** untuk transformasi sistem **sister company WINGS Group** (retail, omnichannel, supply chain), kolaborasi **SAP Business Partner (SAP ECC & SAP S/4HANA)**, kolaborasi tim **DevOps (CI/CD & AWS EKS/Kubernetes)**, serta koordinasi langsung dengan **Odoo Principal** (partner registration & rancangan implementasi).
+  - Menambahkan **Freelance / Independent Consultant — PM, Business Analyst & Lead Architect** pada **PT Hutama Karya Infrastruktur** (`Apr 2026 – Present`, tulisan `(Tanya HKI)` sudah di-takeout dari nama perusahaan).
+  - Menutup periode **PT Akasha Wira International, Tbk.** (`Mar 2021 – Oct 2026`).
+- **Tanya HKI (`projects`)**: Kartu flagship diperbarui mencakup Phase 1 (live 29 Jul 2026) & Phase 2 (Des 2026 – Q1 2027), peran PM, Business Analyst & Lead Architect memimpin Odoo developer dan Bird workflow developer.
+- **Technical Toolkit (`skills` & `cvSkills`)**: Menambahkan skill **Bird Workflow Development** (`app.bird.com`) memakai emblem hasil ekstrak [bird_logo.png](src/assets/bird_logo.png) (`108×108`, `#1B75FF`) + menambahkan **AWS EKS / Kubernetes** di skill Cloud & DevOps.
+- **Experience & Clients Logos**: Menambahkan aset `*_logo.*` dari `src/assets/` melalui [CompanyBadge.astro](src/components/CompanyBadge.astro) ke `Experience` dan `Clients` (`WINGS Group` sengaja belum masuk `Clients` karena belum go-live produksi). `wings_logo.png` (`cover`) dan `fujicon_logo.png` (`586×504`) sudah di-crop ke emblem tengah; `src/assets/akasha.webp` lama masih ada (belum dipakai, tunggu konfirmasi hapus).
+- **8+ Tahun & CV ATS**: Memperbarui `experienceYears` menjadi `8+`, Odoo `v10–v20`, `{profile.role}` di [cv.astro](src/pages/cv.astro), serta `@media print` agar [public/cv_andika.pdf](public/cv_andika.pdf) tetap **2 halaman A4** (`126K`, 50 baris teks via `pdftotext`).
+
+- **Hero, About & `cvSummary` (`src/data/site.ts`)**:
+  - `profile.role` diperbarui menjadi **`ERP Solution Architect & Odoo Technical Lead`**.
+  - `profile.pitch` menerapkan **Versi 2** (ramah CTO & BOD: kepemimpinan end-to-end Odoo v10–v20, keselarasan strategi bisnis–engineering–DevOps, migrasi SAP ECC & S/4HANA ke platform terpadu untuk FMCG supply chain, DMS, omnichannel e-commerce, event & F&B POS, serta WhatsApp automation).
+  - `about` dan `cvSummary` diselaraskan mencakup ownership arsitektur/tim dev/DevOps AWS EKS, business & functional mapping, serta modul FMCG hulu-ke-hilir + central kitchen + WhatsApp Meta chatbot.
+- **Sisa item sebelum commit & push**: Konfirmasi penghapusan `src/assets/akasha.webp` (opsional), lalu `git commit` & `git push origin main` di `ampradana.github.io` dan `omnix-hub`.
+
+---
+
 ## 🆕 Update 2026-12-13 — Setup Windows, Script Lintas-OS & Onboarding AI Agent
 
 - Script PDF & cover letter diubah ke Node lintas-OS ([scripts/render-pdf.mjs](scripts/render-pdf.mjs) & [scripts/new-cover-letter.mjs](scripts/new-cover-letter.mjs)), agar `npm run cv:pdf`, `npm run cover:pdf`, dan `npm run cover:new` langsung jalan di Windows (Chrome/Edge), Ubuntu, dan macOS. Wrapper `.sh` dipertahankan.

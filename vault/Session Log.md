@@ -137,3 +137,17 @@ Commit: `ddceab8`.
 - Verified `npm run build`, `npm run cv:pdf`, `npm run cover:pdf`, `npm run cover:new`, and `bash scripts/build-cv-pdf.sh` on Windows.
 - Regenerated `public/cv_andika.pdf` (`113K`, 29 text lines via `pdftotext`) so the downloadable PDF now includes the `ddceab8` OMNIX & WhatsApp API updates.
 - Added `AGENTS.md` and `CLAUDE.md` at repo root for plug-and-play AI agent onboarding across Windows/Linux/macOS, and updated `vault/` + `omnix-hub` Obsidian/memory notes.
+
+Commit: `33cdc3a`.
+
+## 2026-12-15 (Tue) — Career refresh, Tanya HKI Phase 1 & 2, Company Logos & Hero Positioning
+
+- Updated `src/data/site.ts`:
+  - Positioned Hero & CV headline as **ERP Solution Architect & Odoo Technical Lead** with executive CTO/BOD pitch covering Odoo v10–v20 transformations, SAP ECC & S/4HANA migrations, FMCG supply chain, DMS, omnichannel e-commerce, event & F&B POS, central kitchen, and WhatsApp automation.
+  - Added **PT Sayap Mas Utama (WINGS Group)** (`Sr Odoo Implementation`, `Oct 2026 – Present`) highlighting Odoo 20 Enterprise Edition sister-company transformation, SAP Business Partner (SAP ECC & S/4HANA) collaboration, DevOps CI/CD + AWS EKS, and Odoo Principal coordination.
+  - Closed **PT Akasha Wira International, Tbk.** (`Mar 2021 – Oct 2026`).
+  - Added **Freelance / Independent Consultant** (`PT Hutama Karya Infrastruktur`, `Apr 2026 – Present`) to `experience` so it appears on both web and `/cv`.
+  - Updated **Tanya HKI** flagship project card to cover Phase 1 (live Jul 2026) and Phase 2 (Dec 2026 – Q1 2027) as Project Manager, Business Analyst & Lead Architect leading an Odoo dev and Bird workflow dev.
+  - Added **Bird Workflow Development** skill (`src/assets/bird_logo.png`) and **AWS EKS / Kubernetes**, and updated experience years to `8+` across `profile`, `cvSummary`, `about`, and `About.astro` (`v10–v20`).
+- Added company logo images (`*_logo.*`) from `src/assets/` via shared `src/components/CompanyBadge.astro` into both `Experience.astro` and `Clients.astro` (WINGS intentionally excluded from `Clients` until production go-live; cropped `wings_logo.png` and `fujicon_logo.png` to center emblems).
+- Fixed `src/pages/cv.astro` to use `{profile.role}` and tuned `@media print` so the expanded résumé stays cleanly at 2 pages A4 (`public/cv_andika.pdf`).
