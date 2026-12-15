@@ -49,18 +49,18 @@ It all lives in `src/data/site.ts`:
 ## Regenerating the PDF (after any CV change)
 
 ```bash
-export PATH="$HOME/.nvm/versions/node/v20.20.2/bin:$PATH"
 npm run cv:pdf      # builds /cv and prints public/cv_andika.pdf
 ```
 
-The script under the hood is `scripts/build-cv-pdf.sh` — it runs `npm run build`
-then prints `dist/cv/index.html` to PDF using:
+(On legacy Ubuntu with system Node v10, prepend nvm Node 20 to `PATH` first — see [[Environment Setup]].)
 
-```bash
-google-chrome --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
-  --user-data-dir=/tmp/chrome-cv \
+The script under the hood is `scripts/render-pdf.mjs` (`scripts/build-cv-pdf.sh` is a bash wrapper pointing to it). It runs `npm run build`, auto-detects Chrome/Chromium/Edge across Windows, macOS, and Linux (or uses `CHROME_BIN`), and prints `dist/cv/index.html` to PDF using:
+
+```text
+--headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+  --user-data-dir=<tmpdir>/chrome-cv \
   --print-to-pdf=public/cv_andika.pdf \
-  file://$PWD/dist/cv/index.html
+  file://<repo>/dist/cv/index.html
 ```
 
 Notes:

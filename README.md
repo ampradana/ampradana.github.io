@@ -38,6 +38,8 @@ component-based and easy to maintain.
 
 ```
 ampradana.github.io/
+├── AGENTS.md                   # AI agent onboarding guide (setup, rules, backlog)
+├── CLAUDE.md                   # Claude Code pointer → AGENTS.md
 ├── astro.config.mjs            # Astro config (site URL)
 ├── public/                     # Static assets served at root
 │   ├── andika.jpg              #   profile photo
@@ -51,7 +53,7 @@ ampradana.github.io/
 │   └── pages/
 │       ├── index.astro         # portfolio page assembly
 │       └── cv.astro            # ATS résumé page (/cv) → printed to the PDF
-├── scripts/build-cv-pdf.sh     # regenerate public/cv_andika.pdf from /cv
+├── scripts/render-pdf.mjs      # cross-platform PDF generator (cv & cover letter)
 └── .github/workflows/deploy.yml  # build + deploy to Pages
 ```
 
@@ -59,7 +61,7 @@ ampradana.github.io/
 
 ## 🚀 Local Development
 
-Requires **Node.js 18+** (this machine has Node 20 via nvm).
+Requires **Node.js 18+** (works out of the box on Windows/macOS/Linux; on older Ubuntu use Node 20+ via nvm).
 
 ```bash
 npm install      # install dependencies

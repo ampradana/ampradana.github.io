@@ -75,6 +75,15 @@ Cek propagasi: `dig +short ampradana.my.id` harus mengembalikan ke-4 IP `185.199
 
 ---
 
+## 🆕 Update 2026-12-13 — Setup Windows, Script Lintas-OS & Onboarding AI Agent
+
+- Script PDF & cover letter diubah ke Node lintas-OS ([scripts/render-pdf.mjs](scripts/render-pdf.mjs) & [scripts/new-cover-letter.mjs](scripts/new-cover-letter.mjs)), agar `npm run cv:pdf`, `npm run cover:pdf`, dan `npm run cover:new` langsung jalan di Windows (Chrome/Edge), Ubuntu, dan macOS. Wrapper `.sh` dipertahankan.
+- Environment Windows terverifikasi penuh (Node `v24.21.0`, `npm run build`, `npm run cv:pdf`, `pdftotext`).
+- `public/cv_andika.pdf` di-regenerate agar sinkron dengan pembaruan OMNIX & Tanya HKI (commit `ddceab8`).
+- Ditambahkan `AGENTS.md` dan `CLAUDE.md` di root repo agar agent AI lain dapat langsung plug-and-play memahami konteks, aturan edit, dan backlog.
+
+---
+
 ## 🧱 Tech stack baru
 
 - **Astro 5.x** — output statis murni (zero JS by default), deploy ke GitHub Pages via GitHub Actions.

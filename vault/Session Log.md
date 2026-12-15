@@ -120,4 +120,20 @@ Commit: `50d486f`.
 - Updated [[Cover Letter Workflow]] with the new 3-command flow:
   `cover:new` → edit placeholders → `cover:pdf` → upload.
 
-Commit: *(this commit)*.
+Commit: `507ff96`.
+
+## 2026-09-05 (Sat) — Projects & Clients refresh (OMNIX + Tanya HKI)
+
+- Merged duplicated Olie's / ESB cards into one flagship **OMNIX — Olie's Restaurant POS & ERP** card (`featured: true`), adding HQ-centric architecture, central kitchen manufacturing, kiosk/KDS, GrabFood, Xendit & BRI EDC, and IT Team Leader role.
+- Added **Tanya HKI — WhatsApp Vendor Chatbot** (`featured: true`, go-live 2026-07-29) as a solo project.
+- Updated Clients (spelled out Akasha Wira International, added Hutama Karya Infrastruktur), added WhatsApp Business API skill card, and updated CV integration skills + Akasha experience bullet/impact.
+
+Commit: `ddceab8`.
+
+## 2026-12-13 (Sun) — Windows setup, cross-platform scripts & AI onboarding docs
+
+- Cloned repo onto Windows workstation (`D:\ampradana\omnix-hub\ampradana.github.io`, Node `v24.21.0`, Chrome + Git Bash + `pdftotext`).
+- Replaced Ubuntu-only Chrome/path logic in `scripts/*.sh` with shared Node scripts (`scripts/render-pdf.mjs` and `scripts/new-cover-letter.mjs`); kept `.sh` files as thin bash wrappers and updated `package.json` (`cv:pdf`, `cover:pdf`, `cover:new`).
+- Verified `npm run build`, `npm run cv:pdf`, `npm run cover:pdf`, `npm run cover:new`, and `bash scripts/build-cv-pdf.sh` on Windows.
+- Regenerated `public/cv_andika.pdf` (`113K`, 29 text lines via `pdftotext`) so the downloadable PDF now includes the `ddceab8` OMNIX & WhatsApp API updates.
+- Added `AGENTS.md` and `CLAUDE.md` at repo root for plug-and-play AI agent onboarding across Windows/Linux/macOS, and updated `vault/` + `omnix-hub` Obsidian/memory notes.

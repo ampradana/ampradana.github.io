@@ -18,8 +18,8 @@ should never be public.
 | `cover-letters/cover-letter.html` | Current active draft (per application) — edit this |
 | `cover-letters/cover_letter.pdf` | Rendered PDF — upload this to the application portal |
 | `cover-letters/archive/` | (optional) historical letters you want to keep around |
-| `scripts/new-cover-letter.sh` | Starts a new draft from the template (safely refuses to overwrite) |
-| `scripts/build-cover-letter-pdf.sh` | Render `cover-letter.html` → `cover_letter.pdf` via Chrome |
+| `scripts/new-cover-letter.mjs` | Cross-platform draft initializer (`new-cover-letter.sh` is a bash wrapper) |
+| `scripts/render-pdf.mjs` | Cross-platform Chrome/Edge PDF renderer (`build-cover-letter-pdf.sh` is a bash wrapper) |
 | `npm run cover:new` | Convenience: copy template → new active draft |
 | `npm run cover:pdf` | Convenience: render the active draft to PDF |
 

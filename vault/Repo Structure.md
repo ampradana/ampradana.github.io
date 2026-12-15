@@ -7,15 +7,17 @@ tags: [area/architecture]
 
 ```
 ampradana.github.io/
+├── AGENTS.md                   # AI agent onboarding guide (cross-platform, rules, backlog)
+├── CLAUDE.md                   # Claude Code pointer → AGENTS.md
 ├── astro.config.mjs            # Astro config; sets `site: https://ampradana.my.id`
-├── package.json                # `dev`, `build`, `preview`, `cv:pdf`
+├── package.json                # `dev`, `build`, `preview`, `cv:pdf`, `cover:new`, `cover:pdf`
 ├── package-lock.json           # committed (CI uses npm ci-equivalent)
 ├── tsconfig.json               # extends astro/tsconfigs/strict
 ├── README.md                   # repo-facing readme (public on GitHub)
 ├── progres.md                  # running session log (committed)
 │
 ├── public/                     # served at site root (deployed)
-│   ├── andika.jpg              #   profile photo (B&W now)
+│   ├── andika.jpg              #   profile photo (B&W)
 │   ├── cv_andika.pdf           #   ATS résumé (regen via npm run cv:pdf)
 │   └── CNAME                   #   custom domain marker (ampradana.my.id)
 │
@@ -29,7 +31,18 @@ ampradana.github.io/
 │       ├── index.astro         #   portfolio page (assembled from components)
 │       └── cv.astro            #   ATS résumé page (rendered to PDF)
 │
-├── scripts/build-cv-pdf.sh     # regenerates public/cv_andika.pdf via headless Chrome
+├── scripts/                    # cross-platform automation (not deployed)
+│   ├── render-pdf.mjs          #   shared Chrome/Edge headless PDF renderer (cv & cover)
+│   ├── new-cover-letter.mjs    #   creates cover-letter.html safely from template
+│   ├── build-cv-pdf.sh         #   bash wrapper → render-pdf.mjs cv
+│   ├── build-cover-letter-pdf.sh # bash wrapper → render-pdf.mjs cover
+│   └── new-cover-letter.sh     #   bash wrapper → new-cover-letter.mjs
+│
+├── cover-letters/              # ATS cover-letter pipeline (committed, NOT deployed)
+│   ├── cover-letter.template.html
+│   ├── cover-letter.html
+│   └── cover_letter.pdf
+│
 ├── brand/
 │   ├── linkedin-banner.html    # source for the LinkedIn banner asset
 │   └── linkedin-banner.png     # 1584×396 banner ready to upload
@@ -45,7 +58,7 @@ ampradana.github.io/
 ## What gets deployed
 
 Only `dist/` (the Astro build output, which copies `public/` verbatim and renders `src/pages/*`).
-Everything else (`vault/`, `legacy/`, `previews/`, `scripts/`, `brand/`) is **not** served on the site.
+Everything else (`AGENTS.md`, `CLAUDE.md`, `vault/`, `cover-letters/`, `legacy/`, `previews/`, `scripts/`, `brand/`) is **not** served on the live site.
 
 ## Where content actually lives
 
