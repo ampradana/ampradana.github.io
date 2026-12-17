@@ -7,47 +7,23 @@ tags: [area/asset, area/design]
 
 ## Current state
 
-- **File served:** `public/andika.jpg` — **neutral grayscale (B&W)**, 685×824, ~32 KB.
-- Used as: hero photo (circular crop on the homepage) **and** Open Graph image (link preview).
-- Color original (backup): `legacy/andika-original.jpg` (gitignored — git history also has it).
+- **File served:** `public/andika.jpg` — **studio color portrait (navy overshirt on neutral grey backdrop)**, `750×900`, ~`107 KB`.
+- Used as: hero photo (circular `128×128` crop with `object-position: top center`) **and** Open Graph preview image.
+- Source original (backup): `legacy/andika-original.jpg` (from `andika_pp_casual_navy.jpeg`, `1856×2233`, gitignored).
+- Previous B&W photo backup: `legacy/andika-bw-2026-05.jpg` (gitignored — git history also has it).
 
-## Recipe (B&W version currently in use)
+## Crop & optimization notes
 
-```bash
-convert legacy/andika-original.jpg \
-  -colorspace Gray \
-  -modulate 100,0 \
-  -sigmoidal-contrast 3x50% \
-  public/andika.jpg
-```
+Cropped from `1856×2233` (`(150, 40, 1706, 1907)`, 5:6 portrait ratio) and resized to `750×900` (`quality=88`) to:
+- Remove the studio light edge in the top-left corner and the corner badge in the bottom-right.
+- Frame the face, navy overshirt, and crossed arms centered inside the Hero's `128×128` circular `object-fit: cover; object-position: top center` mask.
 
-(`-modulate 100,0` strips any residual saturation; `-sigmoidal-contrast 3x50%` adds a
-gentle S-curve so skin/hair separate cleanly without crushing detail.)
+## Why color studio portrait (2026-12-17 update)
 
-## Why B&W (and not the indigo duotone we tried first)
+Earlier B&W grayscale was chosen over an artificial indigo duotone that looked like a cut-out. The new studio portrait has a natural neutral-grey backdrop with a navy overshirt that complements both the dark (`#0b0d10`) and light (`#ffffff`) hero themes natively without color filters.
 
-The first themed attempt was a bold indigo duotone (recipe below). On the dark hero
-inside the circular avatar frame it read as a **fake replaced background** — the
-flat indigo behind the subject made it look like a Photoshop cut-out, not a portrait.
+## When to swap
 
-Neutral grayscale on white background reads cleanly inside the circle, looks classic
-and professional, and works just as well for the Open Graph preview.
-
-### Duotone recipe (kept for reference, not currently used)
-
-```bash
-convert legacy/andika-original.jpg \
-  -colorspace Gray -sigmoidal-contrast 7x48% \
-  -fill "#5b63e0" -colorize 50 \
-  public/andika.jpg
-```
-
-## When to regenerate
-
-- If the source photo changes (replace `legacy/andika-original.jpg`).
-- If you want to swap treatments (B&W ↔ duotone ↔ subtle cool).
-
-Then commit `public/andika.jpg`. Filename is referenced in `src/data/site.ts`
-(`profile.photo = '/andika.jpg'`), so keeping the name avoids touching code.
+Replace `public/andika.jpg` directly (keeping the exact filename referenced by `profile.photo = '/andika.jpg'` in `src/data/site.ts`), verify `npm run build`, and commit `public/andika.jpg`.
 
 Related: [[Design Decisions#Photo treatment]], [[Content Workflow]].
