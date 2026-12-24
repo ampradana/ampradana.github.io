@@ -68,17 +68,24 @@ All `cv:pdf`, `cover:pdf`, and `cover:new` commands execute cross-platform Node 
 5. **Preserve `public/CNAME` (`ampradana.my.id`)** and `astro.config.mjs` `site: 'https://ampradana.my.id'`.
 6. **Keep docs & `vault/` updated**: update `vault/Session Log.md` and `progres.md` after meaningful changes.
 
-## 5. Known Technical Gaps & Backlog (Snapshot 2026-12-15)
+## 5. Known Technical Gaps & Backlog (Snapshot 2026-12-25)
 
 ### Minor Hardcoded Spots (outside `src/data/site.ts`)
 - `src/components/About.astro`: stats `v10–v20`, `7+`, `FMCG & Retail` are hardcoded in the component (`profile.experienceYears` is read from `site.ts`).
 - `src/layouts/Base.astro` (line 32): `<meta name="keywords">` is hardcoded.
+
+### Uncommitted Local Work (pending user review)
+- `src/components/Clients.astro`: pure-CSS right-to-left infinite marquee carousel.
+- `src/components/Education.astro`: mobile-first asymmetric showcase + grouped ledger (`Honors & Certifications` using `CompanyBadge`, `Campus Leadership`, `Languages`, WCAG AA `#0f766e` light-mode teal).
+- `src/data/site.ts`: `education` extra fields (`grade`, `logo`, `logoFit`, `thesisTitle`) + 3 certification logos (`mtq-mahasiswa-nasional.webp`, `Odoo_Official_Logo.png`, `Informit_Primary_RGB_UPDATED.webp`).
+- Cross-vault brain: `D:\ampradana\_shared-brain\Knowledge\Personal Website (ampradana.my.id).md`.
 
 ### Open Roadmap Ideas (`vault/Roadmap.md`)
 - `/blog` powered by Astro content collections
 - Custom 1200×630 Open Graph preview image (currently reuses `public/andika.jpg`)
 - `@astrojs/sitemap` + `robots.txt`
 - Add **PT Sayap Mas Utama (WINGS Group)** to `clients` once a production rollout goes live.
+- Confirm MTQ `org` text (`MTQ Telkom University` vs logo text *MTQ Mahasiswa Nasional XV UB-UM 2017*).
 - Deliberately excluded: analytics/tracking scripts, backend contact forms, SSR/Next.js migration.
 
 ## 6. Verification Checklist Before Push

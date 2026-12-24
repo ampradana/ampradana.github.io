@@ -75,23 +75,40 @@ Cek propagasi: `dig +short ampradana.my.id` harus mengembalikan ke-4 IP `185.199
 
 ---
 
-## 🆕 Update 2026-12-15 — Update Karir (WINGS Group), HKI Phase 1 & 2, 8+ Tahun, Skill Bird & Logo Perusahaan
+## 🆕 Update 2026-12-25 — Carousel Clients, Redesign Education (PWA HP), Logo Sertifikasi & Shared Brain
 
-- **Status Git Lokal (BELUM di-commit/push)**: Semua perubahan di bawah berada di working tree lokal `main` (dev server lokal aktif di `http://localhost:4321/`).
+- **Status Git Lokal (BELUM di-commit/push)**: `Clients.astro`, `Education.astro`, `site.ts`, 3 logo sertifikasi di `src/assets/`, plus doc updates di bawah. Dev server lokal: `http://localhost:4321/`.
+- **`src/components/Clients.astro`**: Infinite pure-CSS marquee kanan → kiri (`34s linear infinite`, 2 track `.group` + `aria-hidden="true"`, edge fade mask `7%`, pause saat hover, fallback grid pada `prefers-reduced-motion: reduce`).
+- **`src/components/Education.astro`**: Redesign mobile-first (desktop `1.25fr 1fr`, tablet stacked + `1fr 1fr`, mobile full-width title + grouped ledger list), hapus emoji dekoratif, tampilkan `CompanyBadge` Telkom University, `Published Thesis` (`min-height: 44px`), `Languages`, `Honors & Certifications`, `Campus Leadership` (`organizations`). Fix kontras WCAG AA light mode (`#0f766e` untuk teks teal: `4.74:1`–`5.47:1`).
+- **Logo Honors & Certifications** (`src/data/site.ts` + `Education.astro` via `CompanyBadge.astro`): `mtq-mahasiswa-nasional.webp`, `Odoo_Official_Logo.png`, `Informit_Primary_RGB_UPDATED.webp` (field `icon` tetap dipertahankan agar `cv.astro` tidak terpengaruh).
+- **Shared Brain & Obsidian**: Knowledge note `D:\ampradana\_shared-brain\Knowledge\Personal Website (ampradana.my.id).md`, log sesi `2026-12-25 - Personal Website Redesign, Carousel, Foto & Multi-Akun Git.md`, `00 Shared Brain MOC.md`, `OMNIX-Vault`, dan `claude-memory` disinkronkan.
+- **Pending sebelum commit & push**: Konfirmasi teks `org` MTQ (`MTQ Telkom University` vs logo *MTQ Mahasiswa Nasional XV UB-UM 2017*), opsional hapus `src/assets/bird_logo.webp`, lalu commit & push `ampradana.github.io` dan `omnix-hub`.
+
+---
+
+## 🆕 Update 2026-12-17 — Foto Profil Studio Navy (`502e163`, LIVE)
+
+- `public/andika.jpg` diganti crop presisi (`750×900`, `107 KB`, berwarna) dari `andika_pp_casual_navy.jpeg` (backup lama di `legacy/`, gitignored) dan `vault/Profile Photo.md` diperbarui.
+
+---
+
+## 🆕 Update 2026-12-15 — Update Karir (WINGS Group), HKI Phase 1 & 2, 8+ Tahun, Skill Bird & Logo Perusahaan (`8f597a9`, LIVE)
+
+- **Status Git**: Sudah di-commit & di-push ke `origin/main` (`8f597a9`); Git multi-akun Windows aktif via `~/.gitconfig` (`includeIf` → `~/.gitconfig-personal`).
 - **Experience (`src/data/site.ts`)**:
   - Menambahkan **PT Sayap Mas Utama (WINGS Group)** (`Sr Odoo Implementation`, `Oct 2026 – Present`): implementasi **Odoo 20 Enterprise Edition** untuk transformasi sistem **sister company WINGS Group** (retail, omnichannel, supply chain), kolaborasi **SAP Business Partner (SAP ECC & SAP S/4HANA)**, kolaborasi tim **DevOps (CI/CD & AWS EKS/Kubernetes)**, serta koordinasi langsung dengan **Odoo Principal** (partner registration & rancangan implementasi).
   - Menambahkan **Freelance / Independent Consultant — PM, Business Analyst & Lead Architect** pada **PT Hutama Karya Infrastruktur** (`Apr 2026 – Present`, tulisan `(Tanya HKI)` sudah di-takeout dari nama perusahaan).
   - Menutup periode **PT Akasha Wira International, Tbk.** (`Mar 2021 – Oct 2026`).
 - **Tanya HKI (`projects`)**: Kartu flagship diperbarui mencakup Phase 1 (live 29 Jul 2026) & Phase 2 (Des 2026 – Q1 2027), peran PM, Business Analyst & Lead Architect memimpin Odoo developer dan Bird workflow developer.
 - **Technical Toolkit (`skills` & `cvSkills`)**: Menambahkan skill **Bird Workflow Development** (`app.bird.com`) memakai emblem hasil ekstrak [bird_logo.png](src/assets/bird_logo.png) (`108×108`, `#1B75FF`) + menambahkan **AWS EKS / Kubernetes** di skill Cloud & DevOps.
-- **Experience & Clients Logos**: Menambahkan aset `*_logo.*` dari `src/assets/` melalui [CompanyBadge.astro](src/components/CompanyBadge.astro) ke `Experience` dan `Clients` (`WINGS Group` sengaja belum masuk `Clients` karena belum go-live produksi). `wings_logo.png` (`cover`) dan `fujicon_logo.png` (`586×504`) sudah di-crop ke emblem tengah; `src/assets/akasha.webp` lama masih ada (belum dipakai, tunggu konfirmasi hapus).
+- **Experience & Clients Logos**: Menambahkan aset `*_logo.*` dari `src/assets/` melalui [CompanyBadge.astro](src/components/CompanyBadge.astro) ke `Experience` dan `Clients` (`WINGS Group` sengaja belum masuk `Clients` karena belum go-live produksi). `wings_logo.png` (`cover`) dan `fujicon_logo.png` (`586×504`) sudah di-crop ke emblem tengah; `src/assets/akasha.webp` lama sudah dihapus.
 - **8+ Tahun & CV ATS**: Memperbarui `experienceYears` menjadi `8+`, Odoo `v10–v20`, `{profile.role}` di [cv.astro](src/pages/cv.astro), serta `@media print` agar [public/cv_andika.pdf](public/cv_andika.pdf) tetap **2 halaman A4** (`126K`, 50 baris teks via `pdftotext`).
 
 - **Hero, About & `cvSummary` (`src/data/site.ts`)**:
   - `profile.role` diperbarui menjadi **`ERP Solution Architect & Odoo Technical Lead`**.
   - `profile.pitch` menerapkan **Versi 2** (ramah CTO & BOD: kepemimpinan end-to-end Odoo v10–v20, keselarasan strategi bisnis–engineering–DevOps, migrasi SAP ECC & S/4HANA ke platform terpadu untuk FMCG supply chain, DMS, omnichannel e-commerce, event & F&B POS, serta WhatsApp automation).
   - `about` dan `cvSummary` diselaraskan mencakup ownership arsitektur/tim dev/DevOps AWS EKS, business & functional mapping, serta modul FMCG hulu-ke-hilir + central kitchen + WhatsApp Meta chatbot.
-- **Sisa item sebelum commit & push**: Konfirmasi penghapusan `src/assets/akasha.webp` (opsional), lalu `git commit` & `git push origin main` di `ampradana.github.io` dan `omnix-hub`.
+- **Selesai**: `src/assets/akasha.webp` dihapus, sapaan `Hi, I'm Andika 👋` di `about` dihapus, dan seluruh perubahan di-push ke `origin/main` (`ampradana.github.io` `8f597a9`, `omnix-hub` `1b8b1fe`).
 
 ---
 

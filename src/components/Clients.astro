@@ -8,33 +8,84 @@ import CompanyBadge from './CompanyBadge.astro';
     <p class="eyebrow" style="text-align:center">Clients & Collaborations</p>
     <h2 class="section-title" style="text-align:center">Organizations I've built for</h2>
 
-    <div class="grid reveal">
-      {clients.map((c) => (
-        <div class="client card">
-          <CompanyBadge name={c.name} logo={c.logo} logoFit={c.logoFit} size="md" />
-          <div class="meta">
-            <span class="name">{c.name}</span>
-            <span class="sector">{c.sector}</span>
+    <div class="marquee reveal" aria-label="Organizations carousel">
+      <div class="track">
+        {[0, 1].map((dup) => (
+          <div class="group" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {clients.map((c) => (
+              <div class="client card">
+                <CompanyBadge name={c.name} logo={c.logo} logoFit={c.logoFit} size="md" />
+                <div class="meta">
+                  <span class="name">{c.name}</span>
+                  <span class="sector">{c.sector}</span>
+                </div>
+              </div>
+            ))}
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  .marquee {
+    overflow: hidden;
+    padding-block: 0.6rem;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 34s linear infinite;
+    will-change: transform;
+  }
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+  .group {
+    display: flex;
     gap: 1rem;
+    padding-right: 1rem;
+    flex-shrink: 0;
   }
   .client {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     gap: 0.9rem;
-    padding: 1rem 1.2rem;
+    padding: 1rem 1.25rem;
+    white-space: nowrap;
   }
   .meta { display: flex; flex-direction: column; min-width: 0; }
   .name { font-weight: 600; font-size: 0.95rem; }
   .sector { font-size: 0.78rem; color: var(--muted); }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    .track {
+      width: 100%;
+    }
+    .group {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      width: 100%;
+      padding-right: 0;
+    }
+    .group[aria-hidden='true'] {
+      display: none;
+    }
+    .client {
+      white-space: normal;
+    }
+  }
 </style>

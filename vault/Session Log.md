@@ -151,3 +151,19 @@ Commit: `33cdc3a`.
   - Added **Bird Workflow Development** skill (`src/assets/bird_logo.png`) and **AWS EKS / Kubernetes**, and updated experience years to `8+` across `profile`, `cvSummary`, `about`, and `About.astro` (`v10–v20`).
 - Added company logo images (`*_logo.*`) from `src/assets/` via shared `src/components/CompanyBadge.astro` into both `Experience.astro` and `Clients.astro` (WINGS intentionally excluded from `Clients` until production go-live; cropped `wings_logo.png` and `fujicon_logo.png` to center emblems).
 - Fixed `src/pages/cv.astro` to use `{profile.role}` and tuned `@media print` so the expanded résumé stays cleanly at 2 pages A4 (`public/cv_andika.pdf`).
+
+Commit: `8f597a9` (`omnix-hub` `1b8b1fe`).
+
+## 2026-12-17 (Thu) — Studio navy profile photo
+
+- Replaced `public/andika.jpg` with a cropped color studio portrait (`750×900`, `107 KB`) from `andika_pp_casual_navy.jpeg`, removing the top-left light edge and bottom-right corner mark. Backed up old B&W and source images under gitignored `legacy/`.
+- Updated `vault/Profile Photo.md`.
+
+Commit: `502e163`.
+
+## 2026-12-24 / 2026-12-25 — Clients carousel, Education redesign, certification logos & Shared Brain
+
+- Converted `src/components/Clients.astro` to a pure-CSS right-to-left infinite marquee carousel (`34s linear infinite`, pause on hover, edge fade mask, `aria-hidden="true"` clone, grid fallback on `prefers-reduced-motion: reduce`).
+- Redesigned `src/components/Education.astro` mobile-first (desktop `1.25fr 1fr`, tablet stacked + `1fr 1fr`, mobile full-width title + grouped ledger list) removing decorative emojis and adding `CompanyBadge` Telkom logo, `Published Thesis` (`min-height: 44px`), `Languages`, `Campus Leadership`, and WCAG AA `#0f766e` light-mode teal contrast fix.
+- Wired `mtq-mahasiswa-nasional.webp`, `Odoo_Official_Logo.png`, and `Informit_Primary_RGB_UPDATED.webp` into `certifications` (`src/data/site.ts`) via `CompanyBadge.astro`, preserving `icon` for `cv.astro`.
+- Updated `AGENTS.md`, `progres.md`, `D:\ampradana\_shared-brain\`, `OMNIX-Vault`, and `claude-memory`. *(Uncommitted local review at `http://localhost:4321/`.)*

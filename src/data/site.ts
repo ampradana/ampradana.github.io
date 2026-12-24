@@ -8,6 +8,9 @@ import akashaLogo from '../assets/awi_logo.png';
 import birdLogo from '../assets/bird_logo.png';
 import fujiconLogo from '../assets/fujicon_logo.png';
 import hkiLogo from '../assets/hki_logo.png';
+import informitLogo from '../assets/Informit_Primary_RGB_UPDATED.webp';
+import mtqLogo from '../assets/mtq-mahasiswa-nasional.webp';
+import odooLogo from '../assets/Odoo_Official_Logo.png';
 import olieLogo from '../assets/olie_logo.png';
 import puprLogo from '../assets/pupr_logo.png';
 import srcLogo from '../assets/src_logo.jpg';
@@ -308,14 +311,27 @@ export const clients: Client[] = [
 export const education = {
   degree: 'Bachelor of Computer Engineering (B.E)',
   school: 'Telkom University',
+  grade: 'Grade: A',
+  logo: telkomLogo,
+  logoFit: 'zoom' as LogoFit,
   thesis:
     'Load Balancing Analysis on Software Defined Networks (SDN) using Artificial Neural Network (ANN) Methods — Grade: A',
+  thesisTitle:
+    'Load Balancing Analysis on Software Defined Networks (SDN) using Artificial Neural Network (ANN) Methods',
   thesisLink: 'https://arpnjournals.org/andikamp-journals',
   thesisLinkLabel: 'arpnjournals.org/andikamp-journals',
 };
 
-export const certifications = [
-  { icon: '🏆', name: '1st Place Scientific Writing', org: 'MTQ Telkom University' },
-  { icon: '📜', name: 'Odoo Technical Training', org: 'Akhmad Daniel Sembiring — Udemy' },
-  { icon: '📜', name: 'InformIT Training Course', org: 'Informit Training Center' },
+export type Certification = {
+  icon: string;
+  name: string;
+  org: string;
+  logo?: ImageMetadata;
+  logoFit?: LogoFit;
+};
+
+export const certifications: Certification[] = [
+  { icon: '🏆', name: '1st Place Scientific Writing', org: 'MTQ Telkom University', logo: mtqLogo },
+  { icon: '📜', name: 'Odoo Technical Training', org: 'Akhmad Daniel Sembiring — Udemy', logo: odooLogo },
+  { icon: '📜', name: 'InformIT Training Course', org: 'Informit Training Center', logo: informitLogo },
 ];
