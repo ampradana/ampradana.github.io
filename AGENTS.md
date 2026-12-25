@@ -74,10 +74,10 @@ All `cv:pdf`, `cover:pdf`, and `cover:new` commands execute cross-platform Node 
 - `src/components/About.astro`: stats `v10–v20`, `7+`, `FMCG & Retail` are hardcoded in the component (`profile.experienceYears` is read from `site.ts`).
 - `src/layouts/Base.astro` (line 32): `<meta name="keywords">` is hardcoded.
 
-### Uncommitted Local Work (pending user review)
-- `src/components/Clients.astro`: pure-CSS right-to-left infinite marquee carousel.
-- `src/components/Education.astro`: mobile-first asymmetric showcase + grouped ledger (`Honors & Certifications` using `CompanyBadge`, `Campus Leadership`, `Languages`, WCAG AA `#0f766e` light-mode teal).
-- `src/data/site.ts`: `education` extra fields (`grade`, `logo`, `logoFit`, `thesisTitle`) + 3 certification logos (`mtq-mahasiswa-nasional.webp`, `Odoo_Official_Logo.png`, `Informit_Primary_RGB_UPDATED.webp`).
+### Recent Work (deployed 2026-12-25)
+- Redesign of `Projects.astro` (case studies, no diagram), `Experience.astro` (summary first), `Skills.astro` (grouped + Monitoring: Prometheus/Grafana/Uptime Kuma, compact 1-screen), `Nav.astro` (phone bottom dock). `Hero.astro` keeps the centered layout and adds a stats strip. New vector favicon `public/favicon.svg`.
+- `src/data/site.ts`: web-only fields `heroStats` (9+ years total experience), `skillGroups`, `summary`, `caseStudy`, `highlights`, `seoDescription` (not read by `/cv`; `/cv` output unchanged).
+- Rollback for this deploy: branch/tag `backup/2026-12-25-pre-tech-premium` / `backup-2026-12-25-pre-tech-premium` at `a033928`, plus local ZIP in `D:\ampradana\backups\ampradana.github.io\`.
 - Cross-vault brain: `D:\ampradana\_shared-brain\Knowledge\Personal Website (ampradana.my.id).md`.
 
 ### Open Roadmap Ideas (`vault/Roadmap.md`)

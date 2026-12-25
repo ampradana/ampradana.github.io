@@ -75,9 +75,17 @@ Cek propagasi: `dig +short ampradana.my.id` harus mengembalikan ke-4 IP `185.199
 
 ---
 
+## 🆕 Update 2026-12-25 (sesi 2) — Redesign Tech Premium: Hero, Projects, Experience
+
+- **Status Git: LIVE (deploy 2026-12-25, approved by user).** Backup versi sebelumnya (`a033928`) dibuat dulu sebelum push: branch `backup/2026-12-25-pre-tech-premium` + tag `backup-2026-12-25-pre-tech-premium` di remote, dan arsip lokal `D:\ampradana\backups\ampradana.github.io\ampradana.github.io-a033928-20261225-pre-tech-premium.zip`. Rollback bila perlu: push isi backup tersebut ke `main`.
+- **Hero** tetap versi lama (foto bulat kecil) + deretan angka; versi foto besar ditolak user. **Skills** dikelompokkan (+ grup Monitoring: Prometheus, Grafana, Uptime Kuma; dibuat ringkas agar muat 1 layar). **HP** memakai menu bar bawah dan kartu proyek geser. **Projects** memakai studi kasus tanpa diagram (diagram arsitektur ditolak user). **Experience** menampilkan hasil dulu, detail bisa dibuka. Favicon `A.` vektor baru.
+- Teks ringkas ada di field baru `src/data/site.ts`. Output `/cv` dan `public/cv_andika.pdf` tidak berubah (byte-identical), jadi PDF tidak di-regenerate.
+
+---
+
 ## 🆕 Update 2026-12-25 — Carousel Clients, Redesign Education (PWA HP), Logo Sertifikasi & Shared Brain
 
-- **Status Git Lokal (BELUM di-commit/push)**: `Clients.astro`, `Education.astro`, `site.ts`, 3 logo sertifikasi di `src/assets/`, plus doc updates di bawah. Dev server lokal: `http://localhost:4321/`.
+- **Status Git: sudah di-commit (`a033928`)**: `Clients.astro`, `Education.astro`, `site.ts`, 3 logo sertifikasi di `src/assets/`, plus doc updates di bawah. Dev server lokal: `http://localhost:4321/`.
 - **`src/components/Clients.astro`**: Infinite pure-CSS marquee kanan → kiri (`34s linear infinite`, 2 track `.group` + `aria-hidden="true"`, edge fade mask `7%`, pause saat hover, fallback grid pada `prefers-reduced-motion: reduce`).
 - **`src/components/Education.astro`**: Redesign mobile-first (desktop `1.25fr 1fr`, tablet stacked + `1fr 1fr`, mobile full-width title + grouped ledger list), hapus emoji dekoratif, tampilkan `CompanyBadge` Telkom University, `Published Thesis` (`min-height: 44px`), `Languages`, `Honors & Certifications`, `Campus Leadership` (`organizations`). Fix kontras WCAG AA light mode (`#0f766e` untuk teks teal: `4.74:1`–`5.47:1`).
 - **Logo Honors & Certifications** (`src/data/site.ts` + `Education.astro` via `CompanyBadge.astro`): `mtq-mahasiswa-nasional.webp`, `Odoo_Official_Logo.png`, `Informit_Primary_RGB_UPDATED.webp` (field `icon` tetap dipertahankan agar `cv.astro` tidak terpengaruh).

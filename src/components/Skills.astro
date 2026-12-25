@@ -1,5 +1,5 @@
 ---
-import { skills } from '../data/site';
+import { skillGroups, skills } from '../data/site';
 ---
 
 <section id="skills" class="section">
@@ -8,8 +8,12 @@ import { skills } from '../data/site';
     <h2 class="section-title">Technical toolkit</h2>
 
     <div class="grid">
-      {skills.map((s) => (
-        <div class="card skill reveal">
+      {skillGroups.map((group) => (
+        <section class="group reveal">
+          <h3>{group}</h3>
+          <ul>
+      {skills.filter((s) => s.group === group).map((s) => (
+        <li class="skill">
           <div class="logo">
             {s.logo ? (
               <img src={s.logo.src} alt={`${s.name} logo`} width="26" height="26" loading="lazy" />
@@ -27,40 +31,66 @@ import { skills } from '../data/site';
               </>
             )}
           </div>
-          <h3>{s.name}</h3>
+          <h4>{s.name}</h4>
           <p>{s.desc}</p>
-        </div>
+        </li>
+      ))}
+          </ul>
+        </section>
       ))}
     </div>
   </div>
 </section>
 
 <style>
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 1rem;
-  }
-  .skill { padding: 1.3rem; }
-  .logo {
-    width: 46px;
-    height: 46px;
-    border-radius: 11px;
-    background: var(--surface-2);
+  /* The nav link lands on the heading, not on the section's empty top padding. */
+  #skills { scroll-margin-top: -4.5rem; }
+  .section-title { margin-bottom: 1.4rem; }
+  /* Groups hold 3, 2, 3, 2 skills, so 3fr/2fr keeps every column equal. The fifth group spans the row. */
+  .grid { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; }
+  .group:nth-child(5) { grid-column: 1 / -1; }
+  .group {
+    padding: 1.1rem 1.25rem;
+    background: var(--surface);
     border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .group h3 { font-size: 0.85rem; font-weight: 500; color: var(--muted); margin-bottom: 0.8rem; }
+  .group ul { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1.2rem; }
+  /* icon beside the name, description below: keeps the section within one laptop screen */
+  .skill { display: grid; grid-template-columns: 34px minmax(0, 1fr); column-gap: 0.65rem; row-gap: 0.5rem; align-items: center; align-content: start; }
+  .logo {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    /* light tile in both themes: dark brand marks (Odoo, Linux) vanish on dark */
+    background: #f3f5f8;
     display: grid;
     place-items: center;
-    margin-bottom: 0.9rem;
   }
-  .logo img { width: 26px; height: 26px; }
-  .fallback {
-    display: none;
-    place-items: center;
-    width: 100%;
-    height: 100%;
-    font-weight: 700;
-    color: var(--accent);
+  .logo img { width: 20px; height: 20px; }
+  .fallback { display: none; place-items: center; width: 100%; height: 100%; font-weight: 700; color: #4f5bd5; }
+  .skill h4 { font-size: 0.92rem; font-weight: 600; line-height: 1.25; }
+  .skill p { grid-column: 1 / -1; font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+
+  /* staggered entrance inside each group */
+  .skill { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }
+  .group.in .skill { opacity: 1; transform: none; }
+  .group.in .skill:nth-child(1) { transition-delay: 0.12s; }
+  .group.in .skill:nth-child(2) { transition-delay: 0.2s; }
+  .group.in .skill:nth-child(3) { transition-delay: 0.28s; }
+  @media (prefers-reduced-motion: reduce) { .skill { opacity: 1; transform: none; } }
+
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
   }
-  .skill h3 { font-size: 0.98rem; font-weight: 600; margin-bottom: 0.3rem; }
-  .skill p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+  /* phone: icon and name only, so the whole toolkit fits about one screen */
+  @media (max-width: 620px) {
+    .grid { gap: 0.7rem; }
+    .group { padding: 1rem; }
+    .group h3 { margin-bottom: 0.7rem; }
+    .group ul { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+    .skill h4 { font-size: 0.82rem; }
+    .skill p { display: none; }
+  }
 </style>

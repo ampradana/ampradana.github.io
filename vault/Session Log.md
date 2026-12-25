@@ -166,4 +166,21 @@ Commit: `502e163`.
 - Converted `src/components/Clients.astro` to a pure-CSS right-to-left infinite marquee carousel (`34s linear infinite`, pause on hover, edge fade mask, `aria-hidden="true"` clone, grid fallback on `prefers-reduced-motion: reduce`).
 - Redesigned `src/components/Education.astro` mobile-first (desktop `1.25fr 1fr`, tablet stacked + `1fr 1fr`, mobile full-width title + grouped ledger list) removing decorative emojis and adding `CompanyBadge` Telkom logo, `Published Thesis` (`min-height: 44px`), `Languages`, `Campus Leadership`, and WCAG AA `#0f766e` light-mode teal contrast fix.
 - Wired `mtq-mahasiswa-nasional.webp`, `Odoo_Official_Logo.png`, and `Informit_Primary_RGB_UPDATED.webp` into `certifications` (`src/data/site.ts`) via `CompanyBadge.astro`, preserving `icon` for `cv.astro`.
-- Updated `AGENTS.md`, `progres.md`, `D:\ampradana\_shared-brain\`, `OMNIX-Vault`, and `claude-memory`. *(Uncommitted local review at `http://localhost:4321/`.)*
+- Updated `AGENTS.md`, `progres.md`, `D:\ampradana\_shared-brain\`, `OMNIX-Vault`, and `claude-memory`.
+
+Commit: `a033928`.
+
+## 2026-12-25 (Fri) — Tech premium redesign: Hero, Projects, Experience
+
+- **Hero**: a two-column version with a large portrait was tried and **rejected by the user** (photo too big, not tech-lead enough). Restored the centered layout and kept only the `heroStats` strip, with a one-time count-up.
+- **Skills**: grouped panels; icon and name only on phones. A full-width Monitoring group (Prometheus, Grafana, Uptime Kuma) was added at the user's request.
+- **Phone UX**: nav links are a bottom dock with active section, reading progress bar, and swipeable "More projects".
+- **Motion**: ease-out reveal and stagger inspired by tentang.helico.id; its looping decorations were left out on purpose.
+- **Projects**: OMNIX and Tanya HKI are full-width case studies (problem, solution, result, key numbers). An architecture diagram was tried and **rejected by the user**. The other five are compact cards.
+- **Experience**: summary and results first. Responsibilities sit in a native `<details>`.
+- New web-only fields in `src/data/site.ts`; `/cv` output is unchanged, so the PDF was not regenerated.
+
+- **Favicon**: vector `A.` badge in `public/favicon.svg`.
+- **De-duplication**: hero stat is now 9+ years total work experience (user-provided); repeated facts removed across sections.
+
+- Production approved by the user on 2026-12-25. Previous production (`a033928`) backed up first: remote branch `backup/2026-12-25-pre-tech-premium`, tag `backup-2026-12-25-pre-tech-premium`, and local ZIP at `D:\ampradana\backups\ampradana.github.io\ampradana.github.io-a033928-20261225-pre-tech-premium.zip`.

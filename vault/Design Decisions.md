@@ -71,3 +71,16 @@ edits don't accidentally undo them.
   - Reproducible — anyone can `git pull` and re-render.
   - Editable in 30 seconds (change a line of CSS).
 - See [[LinkedIn Banner]] for the regen command + the headless-Chrome quirk.
+
+## 11. One fact, one place
+
+- A number or claim appears once in the visible page. Hero stats are not repeated below.
+- `experience.impact` feeds `/cv`; the web shows the de-duplicated `highlights`.
+- `profile.seoDescription` holds the long description for search engines; `pitch` is the short hero text.
+
+## 10. Summary first, details on demand
+
+- Projects and Experience had grown into long text blocks, especially on phones.
+- Short summaries are web-only fields (`summary`, `caseStudy`). Full text stays in
+  `desc`, `meta`, and `points`, shown through native `<details>` with no JS.
+- `/cv` never reads the web-only fields, so web copy can change without touching the résumé.

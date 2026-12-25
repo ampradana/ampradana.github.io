@@ -8,28 +8,29 @@ import CompanyBadge from './CompanyBadge.astro';
     <p class="eyebrow">Experience</p>
     <h2 class="section-title">Where I've made an impact</h2>
 
-    <div class="timeline">
+    <div class="jobs">
       {experience.map((job) => (
-        <article class="item reveal">
-          <span class="node" aria-hidden="true"></span>
-          <div class="top">
+        <article class="job reveal">
+          <div class="side">
             <CompanyBadge name={job.company} logo={job.logo} logoFit={job.logoFit} size="sm" />
-            <div class="title-wrap">
-              <div class="head">
-                <h3>{job.role}</h3>
-                <span class="period">{job.period}</span>
-              </div>
-              <p class="company">{job.company}</p>
-            </div>
+            <p class:list={['period', { current: job.period.includes('Present') }]}>{job.period}</p>
           </div>
-          <ul class="points">
-            {job.points.map((p) => <li>{p}</li>)}
-          </ul>
-          {job.impact.length > 0 && (
-            <div class="impact">
-              {job.impact.map((i) => <span class="pill">{i}</span>)}
-            </div>
-          )}
+          <div class="main">
+            <h3>{job.role}</h3>
+            <p class="company">{job.company}</p>
+            <p class="summary">{job.summary}</p>
+            {job.highlights && (
+              <ul class="impact">
+                {job.highlights.map((i) => <li>{i}</li>)}
+              </ul>
+            )}
+            <details class="disclosure">
+              <summary>Responsibilities</summary>
+              <ul class="disclosure-body points">
+                {job.points.map((p) => <li>{p}</li>)}
+              </ul>
+            </details>
+          </div>
         </article>
       ))}
     </div>
@@ -37,69 +38,49 @@ import CompanyBadge from './CompanyBadge.astro';
 </section>
 
 <style>
-  .timeline { position: relative; padding-left: 1.75rem; }
-  .timeline::before {
+  .job {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 2rem;
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .job:last-child { padding-bottom: 0; }
+  .side { display: flex; flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+  .period { font-size: 0.84rem; color: var(--muted); }
+  .period.current { color: var(--text); }
+  .period.current::before {
     content: '';
-    position: absolute;
-    left: 5px; top: 6px; bottom: 6px;
-    width: 2px;
-    background: linear-gradient(var(--accent), var(--accent-2), transparent);
-  }
-  .item { position: relative; padding-bottom: 2.75rem; }
-  .item:last-child { padding-bottom: 0; }
-  .node {
-    position: absolute;
-    left: -1.75rem; top: 10px;
-    width: 12px; height: 12px;
+    display: inline-block;
+    width: 7px; height: 7px;
+    margin-right: 0.5rem;
     border-radius: 50%;
-    background: var(--accent);
-    border: 3px solid var(--bg);
+    background: #22c55e;
+    vertical-align: 1px;
   }
-  .top {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    margin-bottom: 0.9rem;
-  }
-  .title-wrap { flex: 1; min-width: 0; }
-  .head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-  .head h3 { font-size: 1.08rem; font-weight: 600; }
-  .period {
-    font-size: 0.78rem;
-    color: var(--muted);
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    padding: 0.2rem 0.65rem;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
+
+  .main h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.35; }
   .company { color: var(--accent); font-size: 0.9rem; margin-top: 0.15rem; }
-  .points { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-  .points li {
-    position: relative;
-    padding-left: 1.2rem;
-    color: var(--muted);
-    font-size: 0.92rem;
+  .summary { color: var(--muted); margin: 0.7rem 0 1.1rem; max-width: 680px; }
+
+  .impact {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem 1.5rem;
+    margin-bottom: 1.1rem;
   }
-  .points li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--accent);
+  .impact li {
+    padding-left: 0.8rem;
+    border-left: 2px solid var(--accent);
+    font-size: 0.88rem;
+    line-height: 1.5;
   }
-  .impact { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
-  .pill {
-    font-size: 0.78rem;
-    padding: 0.35rem 0.75rem;
-    border-radius: 999px;
-    background: var(--accent-tint);
-    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
-    color: var(--text);
+  .points { list-style: disc; padding-left: 1.1rem; }
+
+  @media (max-width: 760px) {
+    .job { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .side { flex-direction: row; align-items: center; }
+    .impact { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

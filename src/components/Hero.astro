@@ -1,5 +1,5 @@
 ---
-import { profile, social } from '../data/site';
+import { heroStats, profile, social } from '../data/site';
 ---
 
 <section id="top" class="hero">
@@ -39,6 +39,10 @@ import { profile, social } from '../data/site';
         <span>Email</span>
       </a>
     </div>
+
+    <ul class="stats reveal">
+      {heroStats.map((s) => <li><strong data-count>{s.value}</strong><span>{s.label}</span></li>)}
+    </ul>
   </div>
 </section>
 
@@ -49,7 +53,7 @@ import { profile, social } from '../data/site';
     display: flex;
     align-items: center;
     text-align: center;
-    padding-top: 64px;
+    padding: 88px 0 1.5rem;
     overflow: hidden;
   }
   .glow {
@@ -131,9 +135,63 @@ import { profile, social } from '../data/site';
     transition: color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
   }
   .soc:hover { color: var(--text); border-color: var(--accent); transform: translateY(-2px); }
+  .stats {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+    width: 100%;
+    margin-top: 1.5rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--border);
+    text-align: left;
+  }
+  .stats strong {
+    display: block;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stats span { display: block; font-size: 0.84rem; line-height: 1.45; color: var(--muted); }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+  }
   .reveal:nth-child(1) { transition-delay: 0s; }
   .reveal:nth-child(2) { transition-delay: 0.05s; }
   .reveal:nth-child(3) { transition-delay: 0.1s; }
   .reveal:nth-child(4) { transition-delay: 0.15s; }
   .reveal:nth-child(5) { transition-delay: 0.2s; }
 </style>
+
+<script>
+  // Count the hero numbers up once. The real value is in the HTML, so it stays
+  // correct without JS and for visitors who prefer reduced motion.
+  const DURATION = 1100;
+  const countUp = (el: HTMLElement) => {
+    const final = el.textContent ?? '';
+    const match = final.match(/[d,]+/);
+    if (!match) return;
+    const target = Number(match[0].replace(/,/g, ''));
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min((now - start) / DURATION, 1);
+      const value = Math.round(target * (1 - (1 - t) ** 4));
+      el.textContent = t < 1 ? final.replace(match[0], value.toLocaleString('en-US')) : final;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        countUp(e.target as HTMLElement);
+      });
+    });
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => io.observe(el));
+  }
+</script>

@@ -24,6 +24,9 @@ export const profile = {
   role: 'ERP Solution Architect & Odoo Technical Lead',
   // One-line value proposition shown under the name.
   pitch:
+    'Leading end-to-end Odoo transformations that align business strategy, engineering teams, and DevOps.',
+  // Search/social description only, not shown on the page.
+  seoDescription:
     '8+ years leading end-to-end Odoo (v10–v20) transformations, aligning business strategy, engineering teams, and DevOps. Delivering SAP ECC & S/4HANA migrations into unified platforms across FMCG supply chain, distributor management, omnichannel e-commerce, event & F&B POS, and WhatsApp automation.',
   location: 'South Jakarta, DKI Jakarta, Indonesia',
   available: true,
@@ -32,6 +35,14 @@ export const profile = {
   photo: '/andika.jpg',
   cv: '/cv_andika.pdf',
 };
+
+// Headline numbers under the hero. Do not repeat them in visible copy below.
+export const heroStats = [
+  { value: '9+', label: 'years of total work experience' },
+  { value: '24,000+', label: 'POS orders per 14 days on OMNIX' },
+  { value: '500+', label: 'fieldforce users on one platform' },
+  { value: '34', label: 'provinces covered by PUPR budgeting' },
+];
 
 export const social = {
   email: 'andikamalraherawanpradana@gmail.com',
@@ -74,11 +85,15 @@ export const organizations = [
 
 export const about: string[] = [
   'I lead end-to-end Odoo ERP transformations — taking full ownership of technical architecture, developer teams, CI/CD, and cloud infrastructure (including AWS EKS), while working directly with stakeholders to diagnose operational pain points and map complex, undocumented workflows into clear ERP blueprints.',
-  "Across 8+ years on Odoo v10 through v20 (Community & Enterprise), I've unified fragmented ecosystems — including SAP ECC and S/4HANA migrations — into agile, all-in-one platforms. My domain coverage spans end-to-end FMCG operations (Sales, Purchase, Inventory, WMS, Distributor Management, Accounting), omnichannel e-commerce, flagship event POS, restaurant POS & central kitchen operations, and WhatsApp Meta chatbot automation.",
+  "I've unified fragmented ecosystems — including SAP ECC and S/4HANA migrations — into agile, all-in-one platforms. My domain coverage spans end-to-end FMCG operations (Sales, Purchase, Inventory, WMS, Distributor Management, Accounting), omnichannel e-commerce, flagship event POS, restaurant POS & central kitchen operations, and WhatsApp Meta chatbot automation.",
   'What I enjoy most is bridging business strategy and engineering — turning complicated systems into unified platforms that teams actually rely on. Always open to connect and discuss ERP architecture, Odoo transformations, or scalable operations 🚀',
 ];
 
+// Display order of the skill groups.
+export const skillGroups = ['ERP & Backend', 'Interface', 'Cloud & DevOps', 'Messaging', 'Monitoring'] as const;
+
 export type Skill = {
+  group: (typeof skillGroups)[number];
   name: string;
   desc: string;
   icon: string;
@@ -88,16 +103,19 @@ export type Skill = {
 
 // `icon` = Simple Icons slug (rendered via cdn.simpleicons.org), `color` = brand hex.
 export const skills: Skill[] = [
-  { name: 'Odoo Framework', desc: 'v10–v20 Community & Enterprise. Sales, Inventory, MRP, Accounting, POS, HRIS', icon: 'odoo', color: '714B67' },
-  { name: 'Python', desc: 'Backend logic, custom addons, REST API & middleware development', icon: 'python', color: '3776AB' },
-  { name: 'SQL & PostgreSQL', desc: 'Database design, ETL pipelines, Data Warehouse integration', icon: 'postgresql', color: '4169E1' },
-  { name: 'HTML / XML / QWeb', desc: 'Odoo views, report templates, custom UI modifications', icon: 'html5', color: 'E34F26' },
-  { name: 'Linux Server', desc: 'Ubuntu & Debian — server setup, Nginx/SSL, maintenance, deployment', icon: 'linux', color: '4B5563' },
-  { name: 'Cloud (AWS & GCP)', desc: 'AWS EKS / Kubernetes, web service hosting, scalable cloud deployment', icon: 'googlecloud', color: '4285F4' },
-  { name: 'Docker & Git', desc: 'Containerization, version control, CI/CD workflows', icon: 'docker', color: '2496ED' },
-  { name: 'JavaScript', desc: 'Odoo OWL/POS frontend, QWeb widgets, KDS dashboards, realtime UI', icon: 'javascript', color: 'E6B800' },
-  { name: 'WhatsApp Business API', desc: 'Enterprise chatbot via Bird (Meta BSP) — multi-step flows, whitelist auth, human handoff, webhooks', icon: 'whatsapp', color: '25D366' },
-  { name: 'Bird Workflow Development', desc: 'Visual flow orchestration on Bird (app.bird.com) — conditional routing, HTTP API calls, templates, handoff', icon: 'bird', color: '1B75FF', logo: birdLogo },
+  { group: 'ERP & Backend', name: 'Odoo Framework', desc: 'Sales, Inventory, MRP, Accounting, POS, HRIS', icon: 'odoo', color: '714B67' },
+  { group: 'ERP & Backend', name: 'Python', desc: 'Custom addons, REST API & middleware', icon: 'python', color: '3776AB' },
+  { group: 'ERP & Backend', name: 'SQL & PostgreSQL', desc: 'Database design, ETL & data warehouse', icon: 'postgresql', color: '4169E1' },
+  { group: 'Interface', name: 'HTML / XML / QWeb', desc: 'Odoo views, reports & custom UI', icon: 'html5', color: 'E34F26' },
+  { group: 'Cloud & DevOps', name: 'Linux Server', desc: 'Ubuntu & Debian, Nginx/SSL, deployment', icon: 'linux', color: '4B5563' },
+  { group: 'Cloud & DevOps', name: 'Cloud (AWS & GCP)', desc: 'AWS EKS / Kubernetes, web service hosting', icon: 'googlecloud', color: '4285F4' },
+  { group: 'Cloud & DevOps', name: 'Docker & Git', desc: 'Containers, version control, CI/CD', icon: 'docker', color: '2496ED' },
+  { group: 'Interface', name: 'JavaScript', desc: 'OWL/POS frontend, KDS & realtime UI', icon: 'javascript', color: 'E6B800' },
+  { group: 'Messaging', name: 'WhatsApp Business API', desc: 'Enterprise chatbots, whitelist auth, webhooks', icon: 'whatsapp', color: '25D366' },
+  { group: 'Messaging', name: 'Bird Workflow Development', desc: 'Conditional routing, API calls, human handoff', icon: 'bird', color: '1B75FF', logo: birdLogo },
+  { group: 'Monitoring', name: 'Prometheus', desc: 'Real-time health metrics from on-premise servers and Dockerized services', icon: 'prometheus', color: 'E6522C' },
+  { group: 'Monitoring', name: 'Grafana', desc: 'Observability dashboards for infrastructure and service health', icon: 'grafana', color: 'F46800' },
+  { group: 'Monitoring', name: 'Uptime Kuma', desc: 'Uptime checks with notifications to Discord, email, and WhatsApp', icon: 'uptimekuma', color: '5CDD8B' },
 ];
 
 export type LogoFit = 'contain' | 'cover' | 'zoom' | 'plain';
@@ -108,8 +126,12 @@ export type ExperienceItem = {
   logo?: ImageMetadata;
   logoFit?: LogoFit;
   period: string;
+  // Web-only one-liner; /cv renders `points` and `impact` only.
+  summary: string;
   points: string[];
+  // Résumé results (/cv). The web shows `highlights`, limited to facts not told elsewhere on the page.
   impact: string[];
+  highlights?: string[];
 };
 
 export const experience: ExperienceItem[] = [
@@ -119,6 +141,8 @@ export const experience: ExperienceItem[] = [
     logo: wingsLogo,
     logoFit: 'cover',
     period: 'Oct 2026 – Present',
+    summary:
+      'Leading an Odoo 20 Enterprise implementation for a WINGS Group sister company across retail, omnichannel, and supply chain.',
     points: [
       'Lead Odoo 20 Enterprise Edition implementation and system transformation initiatives for a WINGS Group sister company across retail, omnichannel, and supply-chain operations',
       'Collaborate with SAP Business Partners across SAP ECC and SAP S/4HANA on cross-system process alignment, master data governance, and ERP integration architecture',
@@ -131,12 +155,15 @@ export const experience: ExperienceItem[] = [
       'SAP ECC & S/4HANA collaboration',
       'AWS EKS · CI/CD · Odoo Principal',
     ],
+    highlights: ['SAP ECC & S/4HANA collaboration', 'AWS EKS · CI/CD · Odoo Principal'],
   },
   {
     role: 'Freelance / Independent Consultant — PM, Business Analyst & Lead Architect',
     company: 'PT Hutama Karya Infrastruktur',
     logo: hkiLogo,
     period: 'Apr 2026 – Present',
+    summary:
+      'Leading Tanya HKI, an enterprise WhatsApp chatbot, from requirements and architecture through production.',
     points: [
       'Serve as Project Manager, Business Analyst, and Lead Architect for the Tanya HKI Enterprise WhatsApp Chatbot (Phase 1 & Phase 2), leading an Odoo developer and a Bird workflow developer',
       'Delivered Phase 1 (Go-Live 29 Jul 2026): self-service vendor invoice tracking on Odoo 15 + Bird (Meta BSP) with 24-hour NPWP session verification, amount masking, and monitoring dashboard',
@@ -154,6 +181,8 @@ export const experience: ExperienceItem[] = [
     company: 'PT Akasha Wira International, Tbk.',
     logo: akashaLogo,
     period: 'Mar 2021 – Oct 2026',
+    summary:
+      'Ran Odoo for fieldforce and distributor operations, then led the IT team behind the OMNIX restaurant platform.',
     points: [
       'Development on Odoo 11 framework — Sales, Inventory, Purchase, CRM, SFA Reporting & Middleware',
       'Manage & maintain Odoo for fieldforce and Distributor Management System',
@@ -172,12 +201,20 @@ export const experience: ExperienceItem[] = [
       '3 system integrations: MS AX · Android SFA · ETL DWH',
       'OMNIX: 3 outlets live, 24,000+ POS orders per 14 days',
     ],
+    highlights: [
+      'Manual reporting ↓ 70% → real-time dashboard',
+      'Order processing time ↓ from ~4 hrs to <30 min',
+      'Stockout incidents ↓ ~40% via automated reorder alerts',
+      '3 system integrations: MS AX · Android SFA · ETL DWH',
+    ],
   },
   {
     role: 'Odoo Developer & Project Leader',
     company: 'PT Fujicon Priangan Perdana',
     logo: fujiconLogo,
     period: 'Apr 2019 – 2021',
+    summary:
+      'Led technical and functional Odoo implementations across client projects, from process analysis to deployment.',
     points: [
       'Odoo customization & addon development (v10, v12, v13, v14)',
       'Lead technical & functional Odoo implementation across projects',
@@ -194,6 +231,8 @@ export const experience: ExperienceItem[] = [
     logo: telkomLogo,
     logoFit: 'zoom',
     period: 'Feb – Jun 2018',
+    summary:
+      'Supported campus accreditation, databases, and network infrastructure.',
     points: [
       'Campus accreditation support & document preparation',
       'Database creation & management',
@@ -205,12 +244,22 @@ export const experience: ExperienceItem[] = [
 
 // Optional fields: `role` / `period` add a byline under the title,
 // `featured` highlights the card as flagship work.
+// Featured projects render as case studies and use `caseStudy`.
+export type CaseStudy = {
+  problem: string;
+  solution: string;
+  result: string;
+  highlights: { value: string; label: string }[];
+};
+
 export type Project = {
   tag: string;
   title: string;
   role?: string;
   period?: string;
   featured?: boolean;
+  summary: string;
+  caseStudy?: CaseStudy;
   desc: string;
   meta: string[];
   stack: string[];
@@ -223,14 +272,23 @@ export const projects: Project[] = [
     role: 'IT Team Leader & Lead Developer',
     period: '2025 – Oct 2026 · full project ownership',
     featured: true,
+    summary: "The POS and ERP platform that runs the Olie's fast-food chain end to end.",
+    caseStudy: {
+      problem: "Olie's relied on a paid third-party ESB to run its restaurants.",
+      solution: 'A custom Odoo 18 platform: HQ is the single source of truth for stock, and outlet nodes run POS only.',
+      result: 'A new outlet is onboarded with data only, no code change.',
+      highlights: [
+        { value: '65', label: 'custom modules at HQ' },
+        { value: '3', label: 'outlets live' },
+        { value: '< 5 min', label: 'SLA per order' },
+        { value: '57', label: 'uptime monitors' },
+      ],
+    },
     desc: "OMNIX is the POS and ERP platform running the Olie's fastfood chain end-to-end, and the flagship platform I led from greenfield architecture through multi-outlet production — owning architecture, development, infrastructure, go-live, and the IT team behind it. We replaced a paid third-party ESB with a fully custom Odoo 18 Community stack: an HQ-centric design where headquarters is the single source of truth for stock and each outlet is a warehouse fed through inter-warehouse transit, while outlet nodes run POS only and are pulled by HQ over a tunnel. On top of that sit self-order kiosks, kitchen display and monitoring screens, customer queue displays, multi-printer receipt routing, a full central-kitchen manufacturing chain (raw material → trimming → marination → breading → finished goods), GrabFood order ingestion, Xendit and BRI EDC payments, and automated daily reconciliation with alerting.",
     meta: [
-      '3 outlets live — Semanggi, Alam Sutera, Margonda',
-      '24,000+ POS orders processed per 14 days',
-      '65 custom modules at HQ · 57 on outlet nodes',
+      'Outlets: Semanggi, Alam Sutera, Margonda',
+      '57 custom modules on outlet nodes',
       'Saved 100s juta IDR/year in ESB subscription fees',
-      'New outlet onboarded with zero code change — data only',
-      'SLA < 5 min per order · 57 uptime monitors with alerting',
     ],
     stack: ['Odoo 18 Community', 'Python', 'JavaScript / OWL', 'PostgreSQL', 'XML-RPC', 'Kiosk POS', 'KDS', 'Manufacturing', 'GrabFood API', 'Xendit · BRI EDC', 'Docker', 'Nginx / SSL'],
   },
@@ -240,11 +298,20 @@ export const projects: Project[] = [
     role: 'Project Manager, Business Analyst & Lead Architect',
     period: 'Apr 2026 – Q1 2027 · PT Hutama Karya Infrastruktur',
     featured: true,
+    summary: 'A WhatsApp Business platform that connects vendors and internal teams to Odoo.',
+    caseStudy: {
+      problem: 'Vendors needed a self-service way to check invoice status over WhatsApp.',
+      solution: 'A guided Bird flow connected to Odoo 15, with verified sessions, masked amounts, and call-center fallback.',
+      result: 'Phase 1 went live on 29 Jul 2026. Phase 2 is extending it to more departments.',
+      highlights: [
+        { value: '82', label: 'steps in the Bird flow' },
+        { value: '24 h', label: 'verified sessions' },
+        { value: '2', label: 'developers led' },
+      ],
+    },
     desc: "Enterprise WhatsApp Business platform for PT Hutama Karya Infrastruktur (BUMN), where I serve as Project Manager, Business Analyst, and Lead Architect — translating multi-department requirements into system blueprints and leading an Odoo developer and a Bird workflow developer from build through production. Phase 1 (live 29 Jul 2026) delivered self-service vendor invoice tracking with 24-hour NPWP-verified sessions, two-digit amount masking, call-center fallback, and an integrated monitoring dashboard. Phase 2 (kicked off Dec 2026 across two releases) scales Tanya HKI across departments: Release 1 restructures the menu for Corporate Secretary complaints (3 auto-tagged categories), official information channels, and live human handoff; Release 2 adds WhatsApp-whitelisted internal AP/outstanding-balance lookup, unsubmitted-invoice PIC fallback, and integration readiness for end-to-end vendor billing tracking, SLA timers, payment estimation, proactive E-Payment alerts, and ratings.",
     meta: [
-      'End-to-end PM, Business Analysis & Tech Lead (Odoo Dev + Bird Workflow Dev)',
-      'Phase 1 Live (29 Jul 2026): 82-step Bird flow + 6/5-stage invoice tracking',
-      '24-hour NPWP session binding, amount masking & delivery webhook dashboard',
+      'Phase 1: 6/5-stage invoice tracking & delivery webhook dashboard',
       'Phase 2 R1 (Dec 2026): 4-pillar menu, auto-tagged complaints & human handoff',
       'Phase 2 R2 (Q1 2027): WA-whitelisted internal lookup & billing SLA/E-Payment alerts',
       'Dockerized Odoo 15 + PostgreSQL 14 stack behind Nginx & SSL',
@@ -256,13 +323,15 @@ export const projects: Project[] = [
     title: 'Distributor Management System — ARO',
     role: 'Technical & Functional Lead',
     period: 'PT Akasha Wira International, Tbk.',
+    summary: 'Distributor management for fieldforce teams, with an engine that calculates replenishment orders automatically.',
     desc: 'End-to-end DMS for fieldforce operations at PT Akasha Wira International Tbk. Covers route planning, beat scheduling, SFA mobile reporting, CRM, inventory visibility, and bidirectional middleware integration with Microsoft AX ERP and ETL Data Warehouse. Includes an Automatic Replenishment Order engine that computes optimal purchase quantities from P13W rolling sales, stock buffer targets, and safety-stock rules — eliminating manual calculation by sales ops.',
-    meta: ['500+ users', '200+ distributor routes', 'Manual reporting ↓ 70%', 'Order cycle ↓ 4 hrs → 30 min', 'Stockout ↓ ~40%'],
+    meta: ['200+ distributor routes', 'Route planning & beat scheduling', 'P13W-based replenishment'],
     stack: ['Odoo v11/v14/v16', 'Python', 'REST API', 'Microsoft AX', 'ETL / DWH', 'Android SFA'],
   },
   {
     tag: 'API Integration · FMCG',
     title: 'Sampoerna Mitra AYO SRC',
+    summary: "Middleware that keeps orders, outlets, and stock in sync between Odoo and Sampoerna's Mitra AYO SRC.",
     desc: "Built a REST API middleware layer connecting Odoo DMS with Sampoerna's Mitra AYO SRC platform. Enabled real-time sync of sales orders, outlet data, stock availability, and delivery status — eliminating double-entry across both systems.",
     meta: ['10+ API endpoints', 'Real-time sync < 3s latency', 'Eliminated 100% double-entry', 'Thousands of SRC outlets'],
     stack: ['REST API', 'Python Middleware', 'Odoo v16', 'JSON/OAuth'],
@@ -270,22 +339,25 @@ export const projects: Project[] = [
   {
     tag: 'Migration · DevOps',
     title: 'Odoo v11 → v14 → v16 Migration',
+    summary: 'A phased migration of 20+ custom modules across three major Odoo versions.',
     desc: 'Full multi-phase migration of 20+ custom modules across three major Odoo versions. Covered data migration, ORM refactoring, view/report updates, regression testing, and zero-downtime cutover using blue-green deployment on Linux servers.',
-    meta: ['20+ custom modules migrated', 'Zero data loss', 'Downtime < 4 hrs per cutover', 'UAT coverage 100%', 'Dockerized staging'],
+    meta: ['Zero data loss', 'Downtime < 4 hrs per cutover', 'UAT coverage 100%', 'Dockerized staging'],
     stack: ['Odoo v11/v14/v16', 'PostgreSQL', 'Docker', 'Linux Ubuntu', 'Git'],
   },
   {
     tag: 'Government · ERP · Infrastructure',
     title: 'Odoo RAB SPAM — Kementerian PUPR',
+    summary: 'Automated, SNI-based budget estimates for drinking-water projects in regional PUPR offices.',
     desc: 'Automated Budget Estimation (RAB) calculation system for the Ministry of Public Works (PUPR) under the SPAM drinking-water infrastructure program. Regional PUPR offices across all 34 provinces generate standardized RAB documents automatically, governed by SNI unit-cost data controlled centrally. RAB recalculates automatically whenever central SNI master data updates — every regional estimate stays aligned with national standards without manual rework.',
-    meta: ['Kementerian PUPR', '34 provinces nationwide', 'SNI-compliant auto recalculation', 'Standardized RAB per region', 'Central SNI update → auto propagate'],
+    meta: ['Auto recalculation when central SNI data changes', 'Standardized RAB per region'],
     stack: ['Odoo', 'Python', 'XML/QWeb', 'SNI Master Data', 'Report Engine'],
   },
   {
     tag: 'Research · SDN · AI',
     title: 'SDN Load Balancing via ANN',
+    summary: 'Published thesis on using a neural network to balance load in software-defined networks.',
     desc: 'Undergraduate thesis: designed and tested an Artificial Neural Network model to automate load-balancing decisions on Software Defined Networks, benchmarked against round-robin and least-connection across simulated topologies. Published on ARPN Journals — awarded Grade A.',
-    meta: ['ANN vs. traditional algorithms', 'SDN simulation environment', 'Grade A thesis', 'Published — ARPN Journals'],
+    meta: ['ANN vs. traditional algorithms', 'SDN simulation environment'],
     stack: ['SDN', 'ANN / ML', 'Python', 'Mininet', 'Research'],
   },
 ];
@@ -300,8 +372,8 @@ export type Client = {
 // Real organizations with live / delivered work.
 export const clients: Client[] = [
   { name: 'Akasha Wira International', sector: 'FMCG · Beverages', logo: akashaLogo },
-  { name: 'Hutama Karya Infrastruktur', sector: 'Infrastructure · BUMN · Phase 1 & 2', logo: hkiLogo },
-  { name: "Olie's Restaurant", sector: 'F&B · 3 outlets live', logo: olieLogo },
+  { name: 'Hutama Karya Infrastruktur', sector: 'Infrastructure · BUMN', logo: hkiLogo },
+  { name: "Olie's Restaurant", sector: 'F&B', logo: olieLogo },
   { name: 'Sampoerna', sector: 'Mitra AYO SRC', logo: srcLogo, logoFit: 'cover' },
   { name: 'Kementerian PUPR', sector: 'Government · SPAM', logo: puprLogo },
   { name: 'Fujicon Priangan', sector: 'ERP Consulting', logo: fujiconLogo },
